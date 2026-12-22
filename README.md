@@ -1,33 +1,38 @@
-# Cloud GPU Workbench — Public
+# 云 GPU 开发工作台
 
-A public, open-source companion for the Cloud GPU Workbench project.
+## 产品使命
 
-This repository contains only:
-- the public, static model-matrix leaderboard;
-- the public data contract and contribution format;
-- the ranking methodology and benchmark disclosure rules;
-- the small, dependency-free web viewer for published results.
+**让 AI 创作不再受硬件与技术门槛限制。**
 
-It does **not** contain the private Workbench application, internal benchmark logs, private production recipes, credentials, user data, or unpublished model matrices.
+云 GPU 开发工作台希望让没有专业显卡、没有模型部署经验、也不熟悉 ComfyUI 的普通创作者，能够使用云端 GPU 和成熟的 AI 生产工作流完成创作。
 
-## Public leaderboard
+我们希望把复杂的算力资源、运行环境、模型工具和生产流程整合成一个简单、可理解、可由 AI 助手协同操作的工作台。用户关注创意、过程监督和作品验收，重复且繁琐的技术操作尽可能交给工作台自动完成。
 
-The leaderboard is winner-only: at most one verified winner is shown for each GPU × fidelity tier × task family. Empty slots mean that no result has passed the published evidence and quality gates.
+## 产品介绍
 
-Open [the leaderboard](./index.html).
+云 GPU 开发工作台是一款面向 AI 内容创作者的桌面与 Web 工作台。它围绕“算力接入—环境准备—工作流生产—作品验收”组织能力，目标是让普通用户也能使用云端 GPU 完成图像、视频等 AI 内容生产。
 
-## Data boundary
+核心产品方向：
 
-Only records explicitly approved for public release may be published in `data/leaderboard.json`. Private submissions are not synchronized here automatically. A submitted record is not a winner until it passes review and reproducibility checks.
+- **云 GPU 资源管理**：通过平台适配器连接云 GPU 服务，统一资源查询、申请、状态跟踪和释放等操作。
+- **低门槛环境部署**：自动准备远程运行环境与 ComfyUI，减少手工配置、命令行和依赖管理。
+- **AI 生产工作流**：组织模型、工作流和任务执行，支持生产进度跟踪、结果回传与作品审核。
+- **经验复用**：沉淀经过验证的经验与生产配方，减少重复试错，让后续任务能够复用有效成果。
+- **效率与成本优化**：在满足目标成品质量的前提下，比较不同 GPU、模型和工作流的真实生产效率与成本。
 
-## Ranking in one sentence
+## 产品原则
 
-First enforce the declared quality threshold; among eligible results, maximize accepted-production efficiency (accepted outputs per USD per hour), with cost and time as deterministic tie-breakers. See [the methodology](docs/RANKING-METHODOLOGY.md).
+1. **面向普通用户**：默认不要求用户理解 SSH、环境依赖、端口或配置文件。
+2. **AI 优先执行**：在用户授权范围内，由工作台与 AI 助手承担可自动化的操作；涉及账号本人、支付或安全验证的步骤由用户完成。
+3. **证据优先**：代码存在不等于功能已验证；没有真实接口或生产证据的能力明确标记为待验证，不虚报成功。
+4. **质量优先于速度**：生产效率比较必须先满足任务对应的质量标准，不能用低质量产出换取表面速度。
+5. **模块可替换**：云平台、模型、工作流和 Agent 通过清晰接口协作，避免把产品绑定到单一供应商或模型。
+6. **持续降低有效成品成本**：以通过验收的作品为计量单位，综合考察算力价格、生产耗时、失败与重试成本。
 
-## Development
+## 当前阶段
 
-No runtime package dependencies. Open `index.html` in a browser or serve this directory with any static HTTP server.
+当前产品以可运行 MVP 为基础，优先完善并验证云 GPU 管理、ComfyUI 易用性、真实生产工作流和作品审核。长期生态能力不代表已经全部实现；每项能力的完成状态以代码、自动化测试和真实环境验收证据为准。
 
-## License
+## 项目边界
 
-Original code and documentation in this repository are released under the MIT License. Third-party names, model weights, workflows, datasets, and trademarks remain subject to their own licenses and terms.
+本仓库当前仅用于公开展示产品使命与产品介绍。产品核心实现、内部开发资料、未公开数据和模型生产矩阵不在本仓库发布。
