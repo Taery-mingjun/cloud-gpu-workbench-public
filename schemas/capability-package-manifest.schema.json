@@ -34,10 +34,7 @@
       "enum": [
         "gpu_model_matrix",
         "efficiency_dataset",
-        "workflow",
-        "quality_rules",
-        "provider_adapter",
-        "bundle"
+        "gpu_specialty_card"
       ]
     },
     "publisher": {
@@ -129,7 +126,12 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+        "enum": [
+          "gpu_card.read",
+          "gpu_card.write",
+          "gpu_measurement.submit",
+          "gpu_package.export"
+        ]
       }
     },
     "license": {
@@ -137,6 +139,7 @@
       "required": [
         "entitlement",
         "device_binding",
+        "device_key_id",
         "not_before",
         "expires_at"
       ],
@@ -171,6 +174,11 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 720
+        },
+        "device_key_id": {
+          "type": "string",
+          "minLength": 16,
+          "maxLength": 256
         }
       },
       "additionalProperties": false
