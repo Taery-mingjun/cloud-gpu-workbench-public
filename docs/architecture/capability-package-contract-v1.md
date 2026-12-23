@@ -1,35 +1,51 @@
-# Capability Package Contract v1
+# GPU Specialty Card & Capability Package Contract v1.1
 
-This is a public, payload-free host contract. It defines interoperability only; it contains no private package payloads, benchmark results, prompts, signing secrets, or user submissions.
+This public document defines the payload-free host contract. It contains no user accounts, private card records, covers/logos, benchmark results, private packages, or signing secrets.
 
-## Scope
+## Product object
 
-The host discovers, validates, authorizes, installs, enables, disables, upgrades, rolls back, and removes independently distributed capability packages. Package types include GPU model matrices, efficiency datasets, workflows, quality rules, provider adapters, and bundles.
+A GPU Specialty Card is an account-owned GPU efficiency card with a bank-card-inspired horizontal face. It displays only GPU identity, cloud price, precision tier, and measured efficiency. It is not a general file or plugin container.
 
-The current built-in GPU scope is limited to an empty measurement template for the default AMD cloud development platform. No measured values or rankings ship in this template. Other GPU vendors are extension points and return UNKNOWN until a provider is installed and verified.
+The authenticated server principal determines owner_user_id. Never trust an owner ID supplied in a request body. Cross-account reads and writes must be denied and audited. Card numbers are random display identifiers, not payment-card numbers.
 
-## Package integrity and encryption
+## Strict measurement allowlist
 
-Payloads use AES-256-GCM authenticated encryption. Package metadata and ciphertext digest are signed with Ed25519. The host verifies signature, ciphertext digest, license, decrypts, then validates the plaintext schema. Private signing keys and service-side master keys must never be embedded in the client or this repository.
+The measurement payload permits only:
+- GPU: vendor, model, VRAM, driver, runtime.
+- Price: platform ID, instance SKU, currency, amount, billing unit/period, observation time.
+- Precision: precision tier and optional custom tier label.
+- Efficiency: public versioned benchmark ID, input-spec digest, run count, cold/warm timing, throughput, peak VRAM, quality-gate result, evidence digest and timestamp.
 
-License tickets bind package identity/version, device key identity, entitlement, validity interval, and nonce. Device private keys should be protected by TPM or the operating-system keystore. Copying an encrypted package to an unlicensed device must not grant access.
+No prompt text, workflow body, model files, images/videos, generated works, project files, credentials, cookies, tokens, local paths, customer information, or arbitrary attachments are allowed. Unknown fields are rejected, not silently retained.
 
-Absolute anti-cloning cannot be guaranteed once a client decrypts data under the user's control. The implementation must describe its protection level honestly and combine device binding, non-exportable keys where supported, signed short-lived licenses, revocation, integrity checks, and audit events.
+The benchmark identifier references a published standard workload; it must not contain workflow or prompt content.
 
-## GPU matrix interface
+## Per-user card and design
 
-Matrix identity: platform_id + gpu_vendor + gpu_model + precision_tier + task_profile. Comparisons require equivalent tasks, quality gates, repeated measurements, and cost units. Missing evidence is UNKNOWN, never an inferred benchmark.
+Each account owns its cards. Users may customize title, background, cover, foreground color, layout, and logo. The software brand logo and a user's custom logo are separate assets; user design cannot replace application brand assets. Covers and logos are display-only and are never included in GPU contribution payloads.
 
-The AMD template records platform/instance/GPU/VRAM/driver/runtime, model/version, workflow digest, precision, task profile, cold/warm duration, repetitions, peak VRAM, quality result, cost basis, timestamp, and evidence digest. A template is not a measurement and is not leaderboard-eligible.
+Card metadata and custom artwork remain local by default. Cloud synchronization of cover/logo assets requires a separate explicit content-sync permission, independent of GPU measurement contribution consent.
 
-Other GPU vendors implement describe(), list_devices(), precision_tiers(), and validate_measurement(). Unregistered providers return UNKNOWN.
+## Current MVP scope
 
-## User feedback and consent
+The only built-in blank measurement template is for the default AMD CN cloud development platform. It is UNMEASURED until actual evidence is recorded. No ranking or performance claim may be derived from an empty template.
 
-Feedback is local-first. Each contribution category requires a separate, explicit opt-in after preview: product feedback, anonymized diagnostics/telemetry, GPU matrix and efficiency measurements, and reproducible workflow/quality results. All categories default to off.
+Other GPU vendors have extension points only; unregistered providers return UNKNOWN. Other rental platforms are outside the current default dataset scope.
 
-Before submission, remove credentials, cookies, tokens, local paths, project names, prompt bodies, media, customer data, and identifying details. Matrix and efficiency observations are never uploaded without explicit permission. Contributions enter STAGED_UNVERIFIED quarantine and require privacy, provenance, duplicate, and reproducibility checks before promotion.
+Comparisons require the same GPU model, precision tier, public benchmark version, input specification, quality gate, and comparable billing basis. Otherwise return UNKNOWN.
+
+## Consent
+
+Product feedback and GPU measurement contributions are separate permissions, both off by default. GPU contribution sends only the strict allowlisted measurement payload. Account IDs, card IDs, covers, logos, and personal card metadata are excluded.
+
+Show the exact payload preview before submission. Unconsented submissions must make zero network requests. Contributions enter STAGED_UNVERIFIED quarantine and require provenance, privacy, duplicate, and reproducibility review.
+
+## Encrypted package and device license
+
+GPU card exports may be packaged with AES-256-GCM authenticated encryption and an Ed25519 signature over canonical metadata and ciphertext digest. Signing and service master keys never ship in the client.
+
+License tickets bind package ID/version, device public-key identity, entitlement, validity interval, and nonce. Prefer TPM or OS-keystore protected device keys. Absolute anti-cloning is impossible to guarantee after decryption on a user-controlled client; communicate protection levels honestly.
 
 ## Public repository boundary
 
-This repository may contain generic interfaces, schemas, blank templates, fixtures, and tests only. It must not contain private package payloads, private matrix values, private prompts/skills, user submissions, device private keys, or signing secrets. The public host must remain usable without any private package.
+This repository may contain only generic contracts, strict schemas, blank templates, adapter interfaces, and tests. It must not contain real account/card records, private covers/logos, measured private matrices, encrypted private package payloads, private keys, or user contribution records.
