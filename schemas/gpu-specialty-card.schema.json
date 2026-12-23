@@ -272,7 +272,7 @@
             "string",
             "null"
           ],
-          "maxLength": 128
+          "pattern": "^COVER-[a-f0-9]{24}$"
         },
         "logo_mode": {
           "type": "string",
@@ -287,7 +287,7 @@
             "string",
             "null"
           ],
-          "maxLength": 128
+          "pattern": "^LOGO-[a-f0-9]{24}$"
         },
         "layout": {
           "type": "string",
