@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloud-gpu-workbench.local/schemas/gpu-measurement-payload.schema.json",
+  "title": "GPU Measurement Payload (strict allowlist)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "platform",
+    "gpu",
+    "pricing",
+    "precision",
+    "efficiency",
+    "evidence_status"
+  ],
+  "properties": {
+    "platform": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform_id",
+        "instance_sku"
+      ],
+      "properties": {
+        "platform_id": {
+          "const": "amd_cn"
+        },
+        "instance_sku": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    },
+    "gpu": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "vendor",
+        "model",
+        "vram_gb",
+        "driver",
+        "runtime"
+      ],
+      "properties": {
+        "vendor": {
+          "const": "AMD"
+        },
+        "model": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "vram_gb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "driver": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "runtime": {
+          "type": "string",
+          "maxLength": 80
+        }
+      }
+    },
+    "pricing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "currency",
+        "amount",
+        "unit",
+        "period"
+      ],
+      "properties": {
+        "currency": {
+          "type": "string",
+          "pattern": "^[A-Z]{3}$"
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "instance",
+            "hour",
+            "minute",
+            "day"
+          ]
+        },
+        "period": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "observed_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "precision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier"
+      ],
+      "properties": {
+        "tier": {
+          "type": "string",
+          "enum": [
+            "FP32",
+            "FP16",
+            "BF16",
+            "FP8",
+            "INT8",
+            "INT4",
+            "OTHER"
+          ]
+        },
+        "other_label": {
+          "type": "string",
+          "maxLength": 40
+        }
+      }
+    },
+    "efficiency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "benchmark_id",
+        "runs",
+        "cold_start_seconds",
+        "steady_seconds",
+        "throughput_per_minute",
+        "peak_vram_gb",
+        "quality_gate"
+      ],
+      "properties": {
+        "benchmark_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]{2,100}$"
+        },
+        "runs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cold_start_seconds": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "steady_seconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "throughput_per_minute": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "peak_vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "quality_gate": {
+          "type": "string",
+          "enum": [
+            "pass",
+            "fail",
+            "inconclusive"
+          ]
+        }
+      }
+    },
+    "evidence_status": {
+      "enum": [
+        "UNMEASURED",
+        "UNVERIFIED",
+        "VERIFIED"
+      ]
+    }
+  }
+}
