@@ -1,0 +1,197 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloud-gpu-workbench.local/schemas/capability-package-manifest.schema.json",
+  "title": "Cloud GPU Workbench Capability Package Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contract_version",
+    "package_id",
+    "package_version",
+    "package_type",
+    "publisher",
+    "key_id",
+    "created_at",
+    "payload",
+    "compatibility",
+    "capabilities",
+    "license"
+  ],
+  "properties": {
+    "contract_version": {
+      "const": "1.0"
+    },
+    "package_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{2,127}$"
+    },
+    "package_version": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 64
+    },
+    "package_type": {
+      "enum": [
+        "gpu_model_matrix",
+        "efficiency_dataset",
+        "workflow",
+        "quality_rules",
+        "provider_adapter",
+        "bundle"
+      ]
+    },
+    "publisher": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file",
+        "encryption",
+        "nonce",
+        "ciphertext_sha256",
+        "plaintext_schema"
+      ],
+      "properties": {
+        "file": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+$"
+        },
+        "encryption": {
+          "const": "AES-256-GCM"
+        },
+        "nonce": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{24}$"
+        },
+        "ciphertext_sha256": {
+          "type": "string",
+          "pattern": "^[A-Fa-f0-9]{64}$"
+        },
+        "plaintext_schema": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        }
+      }
+    },
+    "compatibility": {
+      "type": "object",
+      "required": [
+        "host_api"
+      ],
+      "properties": {
+        "host_api": {
+          "type": "string",
+          "minLength": 1
+        },
+        "platform_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gpu_vendors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gpu_models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "precision_tiers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "capabilities": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_.-]{1,63}$"
+      }
+    },
+    "license": {
+      "type": "object",
+      "required": [
+        "entitlement",
+        "device_binding",
+        "not_before",
+        "expires_at"
+      ],
+      "properties": {
+        "entitlement": {
+          "enum": [
+            "single_device",
+            "named_devices",
+            "organization",
+            "evaluation"
+          ]
+        },
+        "device_binding": {
+          "enum": [
+            "tpm",
+            "os_keystore",
+            "software_key"
+          ]
+        },
+        "not_before": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "offline_grace_hours": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 720
+        }
+      },
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "required": [
+        "algorithm",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "const": "Ed25519"
+        },
+        "value": {
+          "type": "string",
+          "minLength": 80,
+          "maxLength": 256
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
