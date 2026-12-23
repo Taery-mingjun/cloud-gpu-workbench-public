@@ -144,7 +144,7 @@
         },
         "runs": {
           "type": "integer",
-          "minimum": 1
+          "minimum": 0
         },
         "cold_start_seconds": {
           "type": [
