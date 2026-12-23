@@ -249,8 +249,19 @@
           ]
         },
         "background": {
-          "type": "string",
-          "maxLength": 128
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^#[0-9A-Fa-f]{6}$"
+            },
+            {
+              "type": "string",
+              "enum": [
+                "linear-gradient(135deg,#101827,#243b55)",
+                "linear-gradient(135deg,#f8fafc,#cbd5e1)"
+              ]
+            }
+          ]
         },
         "foreground": {
           "type": "string",
