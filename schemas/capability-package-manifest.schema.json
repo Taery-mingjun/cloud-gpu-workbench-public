@@ -59,7 +59,8 @@
         "encryption",
         "nonce",
         "ciphertext_sha256",
-        "plaintext_schema"
+        "plaintext_schema",
+        "wrapped_key_b64"
       ],
       "properties": {
         "file": {
@@ -81,6 +82,11 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 256
+        },
+        "wrapped_key_b64": {
+          "type": "string",
+          "minLength": 256,
+          "maxLength": 2048
         }
       }
     },
@@ -177,8 +183,7 @@
         },
         "device_key_id": {
           "type": "string",
-          "minLength": 16,
-          "maxLength": 256
+          "pattern": "^[a-fA-F0-9]{64}$"
         }
       },
       "additionalProperties": false
