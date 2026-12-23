@@ -1,0 +1,35 @@
+{
+  "template_version": "1.0",
+  "template_only": true,
+  "evidence_status": "UNMEASURED",
+  "platform": {
+    "platform_id": "amd_cn",
+    "instance_sku": ""
+  },
+  "gpu": {
+    "vendor": "AMD",
+    "model": "",
+    "vram_gb": null,
+    "driver": "",
+    "runtime": ""
+  },
+  "pricing": {
+    "currency": "CNY",
+    "amount": null,
+    "unit": "hour",
+    "period": "",
+    "observed_at": ""
+  },
+  "precision": {
+    "tier": "FP16"
+  },
+  "efficiency": {
+    "benchmark_id": "comfyui.image.v1",
+    "runs": 0,
+    "cold_start_seconds": null,
+    "steady_seconds": 0,
+    "throughput_per_minute": null,
+    "peak_vram_gb": null,
+    "quality_gate": "inconclusive"
+  }
+}
