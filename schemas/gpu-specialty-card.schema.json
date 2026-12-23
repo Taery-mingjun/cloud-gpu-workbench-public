@@ -1,0 +1,309 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cloud-gpu-workbench.local/schemas/gpu-specialty-card.schema.json",
+  "title": "User-owned GPU Specialty Card",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "card_id",
+    "owner_user_id",
+    "title",
+    "card_number",
+    "measurement",
+    "design",
+    "created_at",
+    "updated_at",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "card_id": {
+      "type": "string",
+      "pattern": "^GPC-[A-Za-z0-9_-]{16,48}$"
+    },
+    "owner_user_id": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 128
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 48
+    },
+    "card_number": {
+      "type": "string",
+      "pattern": "^[A-Z0-9]{4}( [A-Z0-9]{4}){2}$"
+    },
+    "measurement": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "$id": "https://cloud-gpu-workbench.local/schemas/gpu-measurement-payload.schema.json",
+      "title": "GPU Measurement Payload (strict allowlist)",
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "platform",
+        "gpu",
+        "pricing",
+        "precision",
+        "efficiency",
+        "evidence_status"
+      ],
+      "properties": {
+        "platform": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "platform_id",
+            "instance_sku"
+          ],
+          "properties": {
+            "platform_id": {
+              "const": "amd_cn"
+            },
+            "instance_sku": {
+              "type": "string",
+              "maxLength": 100
+            }
+          }
+        },
+        "gpu": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "vendor",
+            "model",
+            "vram_gb",
+            "driver",
+            "runtime"
+          ],
+          "properties": {
+            "vendor": {
+              "const": "AMD"
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 100
+            },
+            "vram_gb": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            },
+            "driver": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "runtime": {
+              "type": "string",
+              "maxLength": 80
+            }
+          }
+        },
+        "pricing": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "currency",
+            "amount",
+            "unit",
+            "period"
+          ],
+          "properties": {
+            "currency": {
+              "type": "string",
+              "pattern": "^[A-Z]{3}$"
+            },
+            "amount": {
+              "type": "number",
+              "minimum": 0
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "instance",
+                "hour",
+                "minute",
+                "day"
+              ]
+            },
+            "period": {
+              "type": "string",
+              "maxLength": 80
+            },
+            "observed_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        "precision": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "tier"
+          ],
+          "properties": {
+            "tier": {
+              "type": "string",
+              "enum": [
+                "FP32",
+                "FP16",
+                "BF16",
+                "FP8",
+                "INT8",
+                "INT4",
+                "OTHER"
+              ]
+            },
+            "other_label": {
+              "type": "string",
+              "maxLength": 40
+            }
+          }
+        },
+        "efficiency": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "benchmark_id",
+            "runs",
+            "cold_start_seconds",
+            "steady_seconds",
+            "throughput_per_minute",
+            "peak_vram_gb",
+            "quality_gate"
+          ],
+          "properties": {
+            "benchmark_id": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9._-]{2,100}$"
+            },
+            "runs": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "cold_start_seconds": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "steady_seconds": {
+              "type": "number",
+              "minimum": 0
+            },
+            "throughput_per_minute": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "peak_vram_gb": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "minimum": 0
+            },
+            "quality_gate": {
+              "type": "string",
+              "enum": [
+                "pass",
+                "fail",
+                "inconclusive"
+              ]
+            }
+          }
+        },
+        "evidence_status": {
+          "enum": [
+            "UNMEASURED",
+            "UNVERIFIED",
+            "VERIFIED"
+          ]
+        }
+      }
+    },
+    "design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "theme",
+        "background",
+        "foreground",
+        "logo_mode"
+      ],
+      "properties": {
+        "theme": {
+          "type": "string",
+          "enum": [
+            "midnight",
+            "light",
+            "custom"
+          ]
+        },
+        "background": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "foreground": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "cover_asset_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "logo_mode": {
+          "type": "string",
+          "enum": [
+            "product_brand",
+            "user_logo",
+            "none"
+          ]
+        },
+        "logo_asset_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "maxLength": 128
+        },
+        "layout": {
+          "type": "string",
+          "enum": [
+            "classic",
+            "minimal",
+            "technical"
+          ]
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "enum": [
+        "DRAFT",
+        "UNMEASURED",
+        "UNVERIFIED",
+        "VERIFIED",
+        "ARCHIVED"
+      ]
+    }
+  }
+}
