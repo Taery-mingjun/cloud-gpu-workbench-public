@@ -50,7 +50,10 @@
           "maxLength": 100
         },
         "vram_gb": {
-          "type": "number",
+          "type": [
+            "number",
+            "null"
+          ],
           "exclusiveMinimum": 0
         },
         "driver": {
@@ -78,7 +81,10 @@
           "pattern": "^[A-Z]{3}$"
         },
         "amount": {
-          "type": "number",
+          "type": [
+            "number",
+            "null"
+          ],
           "minimum": 0
         },
         "unit": {
