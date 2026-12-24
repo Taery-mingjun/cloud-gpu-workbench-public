@@ -1,0 +1,20 @@
+{
+  "_comment": "TEMPLATE ONLY — NOT A VALID RELEASE MANIFEST. Never use as an active update manifest.",
+  "product": "cloud-gpu-workbench-data",
+  "version": "0.0.0",
+  "format_version": 1,
+  "min_client_version": "0.0.1",
+  "files": {
+    "workflows/t2i.json": "<sha256>",
+    "recipes/default.json": "<sha256>",
+    "leaderboard/public.json": "<sha256>"
+  },
+  "package": {
+    "filename": "cloud-gpu-workbench-data-0.0.0.zip",
+    "url": "https://github.com/Taery-mingjun/cloud-gpu-workbench-public/releases/download/<tag>/<archive>.zip",
+    "sha256": "<sha256>",
+    "size": 1
+  },
+  "key_id": "<maintainer-key-id>",
+  "signature": "<base64-ed25519-signature>"
+}
